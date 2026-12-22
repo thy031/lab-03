@@ -1,0 +1,89 @@
+WEBVTT
+
+1
+00:00:00.800 --> 00:00:03.018
+Layered boolean operations.
+
+2
+00:00:03.018 --> 00:00:07.208
+Chip tools combine layers with AND, OR and AND NOT.
+
+3
+00:00:07.600 --> 00:00:13.150
+Foundries check billions of rectangles, so they combine layers with boolean set operations.
+
+4
+00:00:13.400 --> 00:00:19.880
+Example: a via V covered by M1 and not by M2 is one AND NOT hit.
+
+5
+00:00:20.600 --> 00:00:25.328
+AND finds where two layers overlap, ideal for finding valid contacts.
+
+6
+00:00:26.400 --> 00:00:30.744
+OR merges touching shapes into one polygon before spacing checks.
+
+7
+00:00:33.600 --> 00:00:36.648
+AND NOT subtracts layer B from layer A.
+
+8
+00:00:38.800 --> 00:00:41.632
+Any leftover area is a violation marker.
+
+9
+00:00:43.600 --> 00:00:46.016
+A sweep line scans left to right.
+
+10
+00:00:46.016 --> 00:00:49.750
+Entering edges add one, exiting edges subtract one.
+
+11
+00:00:50.000 --> 00:00:54.320
+At each x, the counts in A and in B decide the output.
+
+12
+00:00:54.320 --> 00:00:57.200
+Over A only, AND NOT emits an error.
+
+13
+00:01:00.600 --> 00:01:02.419
+Real rules use this.
+
+14
+00:01:02.419 --> 00:01:07.150
+Minimum width is 40 nanometers, but M1 A is only 26.
+
+15
+00:01:07.400 --> 00:01:11.347
+The AND NOT leftover is an error area of 560.
+
+16
+00:01:11.347 --> 00:01:14.504
+Widen M1 until it collapses to zero.
+
+17
+00:01:16.600 --> 00:01:22.144
+In code: call layered boolean with and not, then assert exactly one hit on V.
+
+18
+00:01:25.600 --> 00:01:28.675
+Pitfall one: overlap is not containment.
+
+19
+00:01:28.675 --> 00:01:31.750
+A via sticking out of M1 is not covered.
+
+20
+00:01:32.000 --> 00:01:36.248
+Pitfall two: swapping AND with AND NOT flips the result.
+
+21
+00:01:38.600 --> 00:01:43.220
+Your turn: pick the operator, sweep, and fix the width.
+
+22
+00:01:43.220 --> 00:01:45.992
+Next: the full match engine pass.

@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>EDA CTS Course · Table of Contents</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Plus+Jakarta+Sans:wght@400;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="content-wrap">
+    <section class="hero">
+      <span class="eyebrow">Course Directory · Modular Multi-Page Layout</span>
+      <h1><span>Clock Tree Synthesis </span><span class="grad-text">Table of Contents (Lessons 2–7)</span></h1>
+      <div style="margin:0.65rem 0 1rem">
+        <a class="btn btn-green btn-sm" href="index.html">← Back to Main Suite (index.html)</a>
+      </div>
+      <p class="lead">
+        Click any lesson title below to open its dedicated standalone page (<code>lesson_2/lesson02.html</code> – <code>lesson_7/lesson07.html</code>) or jump straight to its interactive lab and external <code>quiz.json</code> assessment on <code>index.html</code>.
+      </p>
+      <div class="formula-strip">
+        <span class="formula-chip">6 Standalone Lesson Pages</span>
+        <span class="formula-chip">External quiz.json Driven</span>
+        <span class="formula-chip">EN / 中文 Bilingual Switch</span>
+      </div>
+    </section>
+
+    <section class="card">
+      <span class="eyebrow blue">Course Modules & Direct Links</span>
+      <h2 style="margin:0.15rem 0 0.85rem">Select a Lesson Page (Lessons 2–7)</h2>
+      <div class="repo-grid" id="toc-grid"></div>
+    </section>
+  </main>
+
+  <script>
+    window.COURSE_META = {
+      brandEn: "EDA CTS Capstone · Lessons 2–7",
+      brandZh: "EDA 时钟树综合毕业设计 · 第 2–7 课",
+      lessons: [
+        { num: 2, id: "lesson-2", href: "lesson_2/lesson02.html", shortEn: "Placement Sinks & Latency", shortZh: "布局接收端与曼哈顿延迟", desc: "Extract sink coordinates (A–F) and measure direct Manhattan distance from CLK (6, 4)." },
+        { num: 3, id: "lesson-3", href: "lesson_3/lesson03.html", shortEn: "Steiner Hub & Skew (A=C)", shortZh: "斯坦纳枢纽与分支平衡", desc: "Slide the shared Steiner hub from (3, 4) to (3, 3) to equalize branches A and C at 8.0." },
+        { num: 4, id: "lesson-4", href: "lesson_4/lesson04.html", shortEn: "Recursive H-Tree Path", shortZh: "递归 H 树对称时钟路径", desc: "Build symmetric H-tree backbones and compute quadrant attachment tails." },
+        { num: 5, id: "lesson-5", href: "lesson_5/lesson05.html", shortEn: "Method of Means & Medians", shortZh: "均值与中位数法 (MMM)", desc: "Recursively split sinks at the median rank and place roots at the center of mass." },
+        { num: 6, id: "lesson-6", href: "lesson_6/lesson06.html", shortEn: "Zero-Skew Pairwise Merge", shortZh: "零偏斜成对合并", desc: "Compute exact tapping point s = (L + d_B − d_A) / 2 to merge subtrees with zero skew." },
+        { num: 7, id: "lesson-7", href: "lesson_7/lesson07.html", shortEn: "Branch-Point Extraction", shortZh: "分支点提取与图度数统计", desc: "Deduplicate graph edges and identify internal Steiner branch points with deg(v) ≥ 3." }
+      ]
+    };
+
+    const grid = document.getElementById("toc-grid");
+    grid.innerHTML = window.COURSE_META.lessons.map(l => `
+      <article class="repo-card">
+        <h3><a href="${l.href}">Lesson ${l.num} · ${l.shortEn}</a></h3>
+        <p>${l.desc}</p>
+        <div style="display:flex;gap:0.45rem;flex-wrap:wrap">
+          <a class="btn btn-primary btn-sm" href="${l.href}">Open Page →</a>
+          <a class="btn btn-ghost btn-sm" href="index.html#${l.id}">Lab & Quiz</a>
+        </div>
+      </article>
+    `).join("") + `
+      <article class="repo-card">
+        <h3><a href="index.html">Main Suite · Single-Page Interactive Overview</a></h3>
+        <p>Return to the compiled overview video, interactive 12×8 labs, and external quiz.json checks on one page.</p>
+        <a class="btn btn-green btn-sm" href="index.html">Open index.html →</a>
+      </article>
+    `;
+  </script>
+  <script src="nav-shell.js"></script>
+</body>
+</html>

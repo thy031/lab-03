@@ -1,0 +1,288 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>EDA CTS Capstone · Lessons 2–7 Interactive Suite</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="content-wrap">
+    <!-- Top Course Introduction Section -->
+    <section class="hero" id="course-intro">
+      <span class="eyebrow" data-i18n="introEyebrow">EDA Physical Design · Clock Tree Synthesis (CTS)</span>
+      <h1 style="margin-top:0.35rem"><span data-i18n="introTitle1">Why </span><span class="grad-text" data-i18n="introTitleGrad">Clock Tree Synthesis</span><span data-i18n="introTitle2"> Matters</span></h1>
+      <div style="margin:0.65rem 0 1rem">
+        <a class="btn btn-primary btn-sm" href="toc.html" data-i18n="btnFullRepo">📚 Full GitHub Repo → toc.html</a>
+      </div>
+      <p class="lead" data-i18n-html="introLead">
+        In modern synchronous digital chips, millions of flip-flops rely on a single periodic clock edge to capture and launch data in lockstep. Sitting directly between <strong>Cell Placement</strong> and <strong>Signal Routing</strong>, <strong>Clock Tree Synthesis (CTS)</strong> constructs a balanced distribution network from the clock root <code>CLK (6, 4)</code> to every sequential sink so the clock signal arrives simultaneously across the silicon die.
+      </p>
+
+      <div class="pillar-grid">
+        <div class="pillar-box y">
+          <div class="pillar-title" data-i18n="p1Title">1. Synchronous Heartbeat</div>
+          <div class="pillar-desc" data-i18n="p1Desc">Delivers the clock edge from a single root source to thousands of register clock pins across the chip.</div>
+        </div>
+        <div class="pillar-box p">
+          <div class="pillar-title" data-i18n="p2Title">2. Setup & Hold Timing Safety</div>
+          <div class="pillar-desc" data-i18n="p2Desc">Excessive clock skew causes setup violations (missed cycle deadlines) or catastrophic hold violations (data race-through).</div>
+        </div>
+        <div class="pillar-box g">
+          <div class="pillar-title" data-i18n="p3Title">3. Zero-Skew Tree Topologies</div>
+          <div class="pillar-desc" data-i18n="p3Desc">Uses Steiner hubs, recursive H-trees, MMM bipartitioning, and zero-skew merging to equalize arrival times.</div>
+        </div>
+        <div class="pillar-box b">
+          <div class="pillar-title" data-i18n="p4Title">4. Wirelength & Buffer Discipline</div>
+          <div class="pillar-desc" data-i18n="p4Desc">Balances insertion delay and branch degree without wasting metal routing tracks or excessive dynamic power.</div>
+        </div>
+      </div>
+
+      <div class="formula-strip">
+        <span class="formula-chip">L2–L3: skew = max(t_i) − min(t_i)</span>
+        <span class="formula-chip">L4: L_H(m) = ((W+H)/2)·(1 − 2⁻ᵐ)</span>
+        <span class="formula-chip">L5: Cut = median(axis), Root = mean(S)</span>
+        <span class="formula-chip">L6: s = (L + d_B − d_A) / 2</span>
+        <span class="formula-chip">L7: Branch ⇔ deg(v) ≥ 3</span>
+      </div>
+    </section>
+
+    <!-- Compiled Overview Video Section with Checkpoints -->
+    <section class="card" id="compiled-overview-video">
+      <div class="compiled-vid-head">
+        <div>
+          <span class="eyebrow blue" style="margin-bottom:0.35rem" data-i18n="ovVidEyebrow">Master Course Video · lesson/cts_overview_narrated.mp4</span>
+          <h2 style="margin:0.15rem 0 0" data-i18n="ovVidTitle">Compiled CTS Overview Video (Lessons 2–7 Synthesis)</h2>
+        </div>
+        <div style="display:flex;gap:0.45rem;flex-wrap:wrap">
+          <button type="button" class="btn btn-amber btn-sm" id="btn-ov-play" data-i18n="ovVidPlay">▶ Play / Pause</button>
+          <button type="button" class="btn btn-ghost btn-sm" id="btn-ov-fs" data-i18n="ovVidFs">⛶ Fullscreen</button>
+        </div>
+      </div>
+      <p class="lead" style="margin:0 0 0.9rem" data-i18n="ovVidDesc">
+        Watch the narrated synthesis video connecting all six CTS stages—from initial sink placement and Steiner hub balancing to recursive H-trees, MMM partitioning, zero-skew merging, and branch-point extraction.
+      </p>
+
+      <div class="compiled-vid-wrap" id="ov-vid-stage">
+        <video id="compiled-overview-player" controls playsinline preload="metadata" src="lesson/cts_overview_narrated.mp4">
+          <track id="ov-track-en" kind="subtitles" srclang="en" label="English" src="lesson/cts_overview.en.vtt" default />
+          <track id="ov-track-zh" kind="subtitles" srclang="zh" label="中文" src="lesson/cts_overview.zh.vtt" />
+          Your browser does not support HTML5 video.
+        </video>
+      </div>
+
+      <div class="compiled-vid-bar">
+        <div style="display:flex;gap:0.4rem;flex-wrap:wrap;align-items:center">
+          <span style="font-size:0.78rem;font-weight:800;color:var(--soft);text-transform:uppercase" data-i18n="ovJumpLbl">Video Checkpoints:</span>
+          <button type="button" class="btn btn-primary btn-sm" data-ov-seek="0">0:00 · Intro</button>
+          <button type="button" class="btn btn-ghost btn-sm" data-ov-seek="20">0:20 · L2–L3 Skew</button>
+          <button type="button" class="btn btn-ghost btn-sm" data-ov-seek="45">0:45 · L4–L5 Trees</button>
+          <button type="button" class="btn btn-ghost btn-sm" data-ov-seek="70">1:10 · L6–L7 Merge & Graph</button>
+        </div>
+        <span id="ov-vid-status" style="font-family:'JetBrains Mono',monospace;font-size:0.78rem;color:var(--soft)">0:00</span>
+      </div>
+    </section>
+
+    <!-- Dynamic Lessons Container (Lessons 2 through 7 + Interactive Labs + External quiz.json) -->
+    <div id="lessons-container"></div>
+  </main>
+
+  <script>
+    window.QUIZ_JSON_URL = "quiz.json";
+    window.COURSE_META = {
+      brandEn: "EDA CTS Capstone · Lessons 2–7",
+      brandZh: "EDA 时钟树综合毕业设计 · 第 2–7 课",
+      lessons: [
+        { num: 2, id: "lesson-2", href: "lesson_2/lesson02.html", shortEn: "Placement Sinks & Latency", shortZh: "布局接收端与曼哈顿延迟" },
+        { num: 3, id: "lesson-3", href: "lesson_3/lesson03.html", shortEn: "Steiner Hub & Skew (A=C)", shortZh: "斯坦纳枢纽与分支平衡" },
+        { num: 4, id: "lesson-4", href: "lesson_4/lesson04.html", shortEn: "Recursive H-Tree Path", shortZh: "递归 H 树对称时钟路径" },
+        { num: 5, id: "lesson-5", href: "lesson_5/lesson05.html", shortEn: "Method of Means & Medians", shortZh: "均值与中位数法 (MMM)" },
+        { num: 6, id: "lesson-6", href: "lesson_6/lesson06.html", shortEn: "Zero-Skew Pairwise Merge", shortZh: "零偏斜成对合并" },
+        { num: 7, id: "lesson-7", href: "lesson_7/lesson07.html", shortEn: "Branch-Point Extraction", shortZh: "分支点提取与图度数统计" }
+      ]
+    };
+
+    window.COURSE_LESSONS = [
+      {
+        id: "lesson-2", href: "lesson_2/lesson02.html", mode: "l2", num: 2,
+        en: {
+          eyebrow: "Lesson 2 · Placement Database & Manhattan Distance",
+          title: "Lesson 2 · Placement Sinks, Direct Spokes & Skew Baseline",
+          desc: "Extract register sink coordinates (A–F) from the placement database and measure direct Manhattan distance |Δx| + |Δy| from CLK (6, 4).",
+          vidTitle: "Lesson 2 Walkthrough: Direct Manhattan Spokes",
+          vidSummary: "Observe how unbuffered direct routes from CLK (6,4) create a large arrival spread between nearby sink F (1.0) and distant sink C (6.0).",
+          cues: [
+            { t: "0:00", text: "Every flip-flop A–F sits at placed coordinates on our 12×8 chip grid.", action: "reset" },
+            { t: "0:18", text: "Wires route orthogonally: Manhattan distance = |x − 6| + |y − 4|.", action: "selectC" },
+            { t: "0:36", text: "Sink C at (1,5) takes 5 + 1 = 6.0 steps, while F at (6,3) takes only 1.0 step.", action: "selectF" },
+            { t: "0:54", text: "Global clock skew = max(6.0) − min(1.0) = 5.0 units without tree balancing.", action: "selectA" }
+          ]
+        },
+        zh: {
+          eyebrow: "第 2 课 · 布局数据库与曼哈顿距离模型",
+          title: "第 2 课 · 寄存器接收端提取、直连路径与偏斜基线",
+          desc: "从布局数据库中提取寄存器接收端坐标（A–F），并计算从时钟源 CLK (6, 4) 出发的曼哈顿延迟 |Δx| + |Δy|。",
+          vidTitle: "第 2 课演练：直连曼哈顿路径与偏斜测量",
+          vidSummary: "观察从 CLK (6,4) 直接连接到各接收端时，近端 F (1.0) 与远端 C (6.0) 之间产生的巨大到达时间差。",
+          cues: [
+            { t: "0:00", text: "六个触发器 A–F 分布在 12×8 芯片网格的已布局坐标上。", action: "reset" },
+            { t: "0:18", text: "芯片金属线正交走线：曼哈顿距离 = |x − 6| + |y − 4|。", action: "selectC" },
+            { t: "0:36", text: "接收端 C(1,5) 需要 5 + 1 = 6.0 步，而 F(6,3) 仅需 1.0 步。", action: "selectF" },
+            { t: "0:54", text: "未经平衡时，全局时钟偏斜 skew = max(6.0) − min(1.0) = 5.0 个单位。", action: "selectA" }
+          ]
+        }
+      },
+      {
+        id: "lesson-3", href: "lesson_3/lesson03.html", mode: "l3", num: 3,
+        en: {
+          eyebrow: "Lesson 3 · Shared Steiner Hubs & Branch Equalization",
+          title: "Lesson 3 · Steiner Hub Routing & Equalizing Branches A and C",
+          desc: "Share a trunk wire from CLK (6, 4) to a draggable Steiner hub, then slide the hub downward from (3, 4) to (3, 3) so sinks A and C arrive simultaneously at 8.0.",
+          vidTitle: "Lesson 3 Walkthrough: Sliding the Steiner Hub to (3, 3)",
+          vidSummary: "See how moving a shared branch point by 1 vertical unit removes 1 step from branch A and adds 1 step to branch C, closing a 2-unit gap.",
+          cues: [
+            { t: "0:00", text: "With Hub at (3,4), CLK→Hub is 3. Sink A gets 3 + 5 = 8.0; Sink C gets 3 + 3 = 6.0.", action: "hub34" },
+            { t: "0:45", text: "Branch mismatch |Latency(A) − Latency(C)| = 2.0 units.", action: "selectA" },
+            { t: "1:41", text: "Slide the yellow HUB down 1 grid unit from (3,4) to (3,3).", action: "hub33" },
+            { t: "1:55", text: "Now CLK→Hub is 4, Hub→A is 4, and Hub→C is 4. Both A and C equal 8.0!", action: "selectC" }
+          ]
+        },
+        zh: {
+          eyebrow: "第 3 课 · 共享斯坦纳枢纽与分支等长调节",
+          title: "第 3 课 · 斯坦纳枢纽布线与平衡接收端 A、C 延迟",
+          desc: "从 CLK (6, 4) 引出共享主干至可拖动的斯坦纳枢纽，将枢纽从 (3, 4) 向下滑至 (3, 3)，使接收端 A 和 C 同时在 8.0 到达。",
+          vidTitle: "第 3 课演练：滑动斯坦纳枢纽至 (3, 3) 消除偏斜",
+          vidSummary: "观察将共享分支点向下移动 1 格如何使 A 路径缩短 1 格、C 路径增加 1 格，从而消除 2 个单位的延迟差。",
+          cues: [
+            { t: "0:00", text: "枢纽位于 (3,4) 时，CLK→Hub 为 3；A 延迟为 3 + 5 = 8.0，C 延迟为 3 + 3 = 6.0。", action: "hub34" },
+            { t: "0:45", text: "此时 A 与 C 的分支延迟差 |Latency(A) − Latency(C)| = 2.0。", action: "selectA" },
+            { t: "1:41", text: "将黄色枢纽 HUB 从 (3,4) 向下拖动 1 格到 (3,3)。", action: "hub33" },
+            { t: "1:55", text: "现在 CLK→Hub 为 4，Hub→A 为 4，Hub→C 也为 4，A 与 C 均精确等于 8.0！", action: "selectC" }
+          ]
+        }
+      },
+      {
+        id: "lesson-4", href: "lesson_4/lesson04.html", mode: "l4", num: 4,
+        en: {
+          eyebrow: "Lesson 4 · Symmetric Recursive H-Tree Topology",
+          title: "Lesson 4 · Recursive H-Tree Backbone & Quadrant Attachments",
+          desc: "Construct a geometric H-tree on a W×H chip. Level 1 splits horizontally by W/4 and vertically by H/4 to reach four quadrant centers with identical backbone length.",
+          vidTitle: "Lesson 4 Walkthrough: Geometric Symmetry of the H-Tree",
+          vidSummary: "Explore how recursive halving produces backbone length L_H(m) = ((W+H)/2)·(1 − 2⁻ᵐ) and zero skew for regular sink arrays.",
+          cues: [
+            { t: "0:00", text: "On a 12×8 chip, root (6,4) walks ±3 horizontally and ±2 vertically to 4 quadrant leaves.", action: "h1" },
+            { t: "0:48", text: "Each level-1 leaf at (3,2), (9,2), (3,6), (9,6) has backbone length 3 + 2 = 5.0.", action: "h1" },
+            { t: "2:02", text: "Subdividing each 6×4 quadrant adds 1.5 + 1.0 = 2.5 units (total 7.5 for 16 leaves).", action: "h2" },
+            { t: "4:43", text: "Moving a sink off-leaf adds attachment tail length |Δx| + |Δy| to the equal backbone.", action: "selectD" }
+          ]
+        },
+        zh: {
+          eyebrow: "第 4 课 · 几何对称递归 H 树拓扑",
+          title: "第 4 课 · 递归 H 树主干与象限中心接入线",
+          desc: "在 W×H 芯片上构建几何对称的 H 树。第 1 层沿水平方向走 W/4、垂直方向走 H/4，以完全相等的主干长度到达四个象限中心。",
+          vidTitle: "第 4 课演练：递归 H 树的几何对称性",
+          vidSummary: "了解递归二分如何生成主干总长 L_H(m) = ((W+H)/2)·(1 − 2⁻ᵐ)，并在规则阵列上实现零时钟偏斜。",
+          cues: [
+            { t: "0:00", text: "在 12×8 芯片上，根节点 (6,4) 左右各走 3、上下各走 2，到达四个象限叶中心。", action: "h1" },
+            { t: "0:48", text: "四个一级叶节点 (3,2)、(9,2)、(3,6)、(9,6) 的主干长度均为 3 + 2 = 5.0。", action: "h1" },
+            { t: "2:02", text: "在每个 6×4 象限内继续递归细分会增加 1.5 + 1.0 = 2.5 步（16 叶总长 7.5）。", action: "h2" },
+            { t: "4:43", text: "若接收端偏离叶中心，则需在等长主干上额外累加接入尾段 |Δx| + |Δy|。", action: "selectD" }
+          ]
+        }
+      },
+      {
+        id: "lesson-5", href: "lesson_5/lesson05.html", mode: "l5", num: 5,
+        en: {
+          eyebrow: "Lesson 5 · Top-Down Geometric Bipartitioning (MMM)",
+          title: "Lesson 5 · Method of Means & Medians (MMM)",
+          desc: "Handle non-uniform sink distributions by sorting sinks along alternating axes, splitting at the median rank, and placing each subtree root at the center of mass (mean).",
+          vidTitle: "Lesson 5 Walkthrough: Median Cuts & Center-of-Mass Roots",
+          vidSummary: "Learn how median partitioning keeps the binary clock tree balanced in depth while mean coordinates minimize total wirelength.",
+          cues: [
+            { t: "0:00", text: "Sort all sinks by X coordinate and cut at the median rank into Left and Right subsets.", action: "mmm" },
+            { t: "1:01", text: "Compute the arithmetic mean (x̄, ȳ) of each subset to place its local branch root.", action: "mmm" },
+            { t: "1:36", text: "Alternate cutting direction from X to Y on the next recursion level.", action: "selectB" },
+            { t: "2:45", text: "Balanced rank splits keep binary tree depth shallow even for irregular sink clusters.", action: "selectE" }
+          ]
+        },
+        zh: {
+          eyebrow: "第 5 课 · 自顶向下几何二分法 (MMM)",
+          title: "第 5 课 · 均值与中位数法（Method of Means & Medians）",
+          desc: "针对非均匀分布的寄存器接收端，沿交替坐标轴按中位数秩划分集合，并将每棵子树的根节点放置在质心（算术平均坐标）处。",
+          vidTitle: "第 5 课演练：中位数切分与质心根节点定位",
+          vidSummary: "了解中位数划分如何保持二叉树深度平衡，同时利用坐标均值最小化时钟树总布线长度。",
+          cues: [
+            { t: "0:00", text: "按 X 坐标对所有接收端排序，并在中位数处切分为左右两个等规模子集。", action: "mmm" },
+            { t: "1:01", text: "分别计算每个子集的坐标算术平均值 (x̄, ȳ)，作为该子树的分支根节点。", action: "mmm" },
+            { t: "1:36", text: "在下一层递归中将切分方向从 X 轴切换为 Y 轴。", action: "selectB" },
+            { t: "2:45", text: "等规模二分使二叉树保持最浅深度，从而有效控制非均匀布局下的偏斜。", action: "selectE" }
+          ]
+        }
+      },
+      {
+        id: "lesson-6", href: "lesson_6/lesson06.html", mode: "l6", num: 6,
+        en: {
+          eyebrow: "Lesson 6 · Bottom-Up Deferred-Merge Embedding (DME)",
+          title: "Lesson 6 · Zero-Skew Pairwise Merge & Tapping Point Formula",
+          desc: "Merge two subtrees with internal delays d_A and d_B separated by Manhattan distance L by placing the parent tapping point at distance s = (L + d_B − d_A) / 2 from A.",
+          vidTitle: "Lesson 6 Walkthrough: Sliding the Tapping Point for Zero Skew",
+          vidSummary: "When subtree A has extra internal delay, shifting the merge tap closer to A shortens wire A and lengthens wire B until both arrive together.",
+          cues: [
+            { t: "0:00", text: "Suppose route length L = 8, subtree A delay d_A = 4, and subtree B delay d_B = 0.", action: "zsm" },
+            { t: "1:21", text: "At the midpoint (s = 4), A arrives at 4 + 4 = 8 while B arrives at 4 + 0 = 4 (skew = 4).", action: "zsm" },
+            { t: "2:16", text: "Apply s = (8 + 0 − 4) / 2 = 2.0: move the tap 2 units toward slower subtree A!", action: "zsmBalanced" },
+            { t: "4:13", text: "Both paths now equal 2 + 4 = 6.0 and 6 + 0 = 6.0 — exact zero skew!", action: "zsmBalanced" }
+          ]
+        },
+        zh: {
+          eyebrow: "第 6 课 · 自底向上延迟合并嵌入 (DME)",
+          title: "第 6 课 · 零偏斜成对合并与抽头位置公式",
+          desc: "给定两棵内部延迟分别为 d_A 和 d_B、曼哈顿距离为 L 的子树，将父合并抽头放置在距离 A 为 s = (L + d_B − d_A) / 2 处即可实现精确零偏斜。",
+          vidTitle: "第 6 课演练：移动合并抽头实现精确零偏斜",
+          vidSummary: "当子树 A 内部延迟较大时，将合并点向 A 侧移动可缩短 A 侧导线并延长 B 侧导线，使两路信号同时到达。",
+          cues: [
+            { t: "0:00", text: "设总路径长 L = 8，子树 A 内部延迟 d_A = 4，子树 B 内部延迟 d_B = 0。", action: "zsm" },
+            { t: "1:21", text: "若在中点 (s = 4) 合并，A 到达时间为 4 + 4 = 8，B 为 4 + 0 = 4（偏斜为 4）。", action: "zsm" },
+            { t: "2:16", text: "代入公式 s = (8 + 0 − 4) / 2 = 2.0：将合并抽头向较慢的 A 侧移动 2 格！", action: "zsmBalanced" },
+            { t: "4:13", text: "此时 A 路径为 2 + 4 = 6.0，B 路径为 6 + 0 = 6.0 —— 实现精确零偏斜！", action: "zsmBalanced" }
+          ]
+        }
+      },
+      {
+        id: "lesson-7", href: "lesson_7/lesson07.html", mode: "l7", num: 7,
+        en: {
+          eyebrow: "Lesson 7 · Graph Topology & Degree Classification",
+          title: "Lesson 7 · Clock Network Graph & Branch-Point Extraction (deg ≥ 3)",
+          desc: "Represent the clock network as an undirected graph G = (V, E). Count incident edges per vertex in O(V + E) time to separate leaf pins (deg = 1), wire bends (deg = 2), and true branch points (deg ≥ 3).",
+          vidTitle: "Lesson 7 Walkthrough: Counting Connections, Not Strokes",
+          vidSummary: "Learn why geometric wire crossings without a shared vertex are not branch points, and how the Handshaking Lemma (Σ deg = 2|E|) validates tree integrity.",
+          cues: [
+            { t: "0:00", text: "A corner bend has degree 2; a crossing of two separate wires has no shared node.", action: "l7" },
+            { t: "0:53", text: "A true clock split (T-junction or Steiner fork) has degree ≥ 3 incident edges.", action: "l7" },
+            { t: "1:08", text: "One pass over E edges computes every degree; total degree sum always equals 2|E|.", action: "l7" },
+            { t: "1:59", text: "Always deduplicate edges and verify |E| = |V| − 1 so no cycles exist in the clock tree.", action: "l7" }
+          ]
+        },
+        zh: {
+          eyebrow: "第 7 课 · 时钟网络图拓扑与节点度数分类",
+          title: "第 7 课 · 时钟树图模型与分支点提取（deg ≥ 3）",
+          desc: "将时钟网络抽象为无向图 G = (V, E)。在 O(V + E) 时间内统计每个顶点的关联边数，区分叶节点（deg = 1）、导线拐角（deg = 2）与真实时钟分支点（deg ≥ 3）。",
+          vidTitle: "第 7 课演练：统计图连接关系而非笔画交叉",
+          vidSummary: "理解为何没有共享顶点的几何交叉不是分支点，以及如何利用握手定理（Σ deg = 2|E|）检验时钟树连通无环性。",
+          cues: [
+            { t: "0:00", text: "普通导线拐角的度数为 2；两条互不相连的交叉导线不共享图节点。", action: "l7" },
+            { t: "0:53", text: "真正的时钟分叉点（T 型接头或斯坦纳分叉）具有度数 deg(v) ≥ 3。", action: "l7" },
+            { t: "1:08", text: "单遍扫描所有边即可得出全部节点度数，且所有度数之和恒等于 2|E|。", action: "l7" },
+            { t: "1:59", text: "统计前必须去除重复边，并检查 |E| = |V| − 1 以确保时钟树无环。", action: "l7" }
+          ]
+        }
+      }
+    ];
+  </script>
+  <script src="portal.js"></script>
+  <script src="nav-shell.js"></script>
+</body>
+</html>

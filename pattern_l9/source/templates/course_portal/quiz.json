@@ -1,0 +1,239 @@
+{
+  "meta": {
+    "course": "EDA Physical Design · Clock Tree Synthesis (CTS)",
+    "version": "1.0",
+    "passingScorePct": 70
+  },
+  "lessons": {
+    "lesson-2": {
+      "title": {
+        "en": "Lesson 2 Quiz · Placement Sinks & Manhattan Latency",
+        "zh": "第 2 课测验 · 布局接收端与曼哈顿延迟"
+      },
+      "questions": [
+        {
+          "id": "l2-q1",
+          "prompt": {
+            "en": "On an orthogonal chip routing grid, what is the Manhattan latency from CLK (6, 4) to sink C (1, 5)?",
+            "zh": "在正交布线网格上，从时钟根 CLK (6, 4) 到接收端 C (1, 5) 的曼哈顿延迟是多少？"
+          },
+          "options": {
+            "en": [
+              "4.0 units",
+              "5.0 units",
+              "6.0 units",
+              "7.0 units"
+            ],
+            "zh": [
+              "4.0 个单位",
+              "5.0 个单位",
+              "6.0 个单位",
+              "7.0 个单位"
+            ]
+          },
+          "answerIndex": 2,
+          "explanation": {
+            "en": "Manhattan distance |Δx| + |Δy| = |1 − 6| + |5 − 4| = 5 + 1 = 6.0 units.",
+            "zh": "曼哈顿距离 |Δx| + |Δy| = |1 − 6| + |5 − 4| = 5 + 1 = 6.0 个单位。"
+          }
+        },
+        {
+          "id": "l2-q2",
+          "prompt": {
+            "en": "If the maximum sink arrival time is 6.0 and the minimum sink arrival time is 1.0, what is the global clock skew?",
+            "zh": "如果最大接收端到达时间为 6.0，最小到达时间为 1.0，全局时钟偏斜（Skew）是多少？"
+          },
+          "options": {
+            "en": [
+              "1.0 unit",
+              "3.5 units",
+              "5.0 units",
+              "7.0 units"
+            ],
+            "zh": [
+              "1.0 个单位",
+              "3.5 个单位",
+              "5.0 个单位",
+              "7.0 个单位"
+            ]
+          },
+          "answerIndex": 2,
+          "explanation": {
+            "en": "Global clock skew = max(t_i) − min(t_i) = 6.0 − 1.0 = 5.0 units.",
+            "zh": "全局时钟偏斜 skew = max(t_i) − min(t_i) = 6.0 − 1.0 = 5.0 个单位。"
+          }
+        }
+      ]
+    },
+    "lesson-3": {
+      "title": {
+        "en": "Lesson 3 Quiz · Steiner Hub & Skew Equalization",
+        "zh": "第 3 课测验 · 斯坦纳枢纽与分支平衡"
+      },
+      "questions": [
+        {
+          "id": "l3-q1",
+          "prompt": {
+            "en": "With CLK at (6, 4), sink A at (1, 1), and sink C at (1, 5), where should the shared Steiner hub sit along x = 3 so Latency(A) = Latency(C)?",
+            "zh": "当 CLK 位于 (6, 4)、A 位于 (1, 1)、C 位于 (1, 5) 时，沿 x = 3 的共享斯坦纳枢纽应放在何处以使 Latency(A) = Latency(C)？"
+          },
+          "options": {
+            "en": [
+              "(3, 4)",
+              "(3, 3)",
+              "(3, 2)",
+              "(3, 5)"
+            ],
+            "zh": [
+              "(3, 4)",
+              "(3, 3)",
+              "(3, 2)",
+              "(3, 5)"
+            ]
+          },
+          "answerIndex": 1,
+          "explanation": {
+            "en": "At (3, 3), CLK→Hub = 4, Hub→A(1,1) = 2+2 = 4 (total 8.0), and Hub→C(1,5) = 2+2 = 4 (total 8.0).",
+            "zh": "在 (3, 3) 处，CLK→Hub = 4，Hub→A(1,1) = 2+2 = 4（总计 8.0），Hub→C(1,5) = 2+2 = 4（总计 8.0）。"
+          }
+        }
+      ]
+    },
+    "lesson-4": {
+      "title": {
+        "en": "Lesson 4 Quiz · Recursive H-Tree Topology",
+        "zh": "第 4 课测验 · 递归 H 树拓扑"
+      },
+      "questions": [
+        {
+          "id": "l4-q1",
+          "prompt": {
+            "en": "What is the level-1 H-tree backbone length L_H(1) on a 12×8 chip die?",
+            "zh": "在 12×8 芯片尺寸上，一级递归 H 树的主干长度 L_H(1) 是多少？"
+          },
+          "options": {
+            "en": [
+              "4.0 units",
+              "5.0 units",
+              "7.5 units",
+              "10.0 units"
+            ],
+            "zh": [
+              "4.0 个单位",
+              "5.0 个单位",
+              "7.5 个单位",
+              "10.0 个单位"
+            ]
+          },
+          "answerIndex": 1,
+          "explanation": {
+            "en": "L_H(1) = ((12 + 8) / 2) * (1 - 2^-1) = 10 * 0.5 = 5.0 units (W/4 + H/4 = 3 + 2).",
+            "zh": "L_H(1) = ((12 + 8) / 2) * (1 - 2^-1) = 10 * 0.5 = 5.0 个单位（W/4 + H/4 = 3 + 2）。"
+          }
+        }
+      ]
+    },
+    "lesson-5": {
+      "title": {
+        "en": "Lesson 5 Quiz · Method of Means & Medians (MMM)",
+        "zh": "第 5 课测验 · 均值与中位数法 (MMM)"
+      },
+      "questions": [
+        {
+          "id": "l5-q1",
+          "prompt": {
+            "en": "In the Method of Means and Medians (MMM), how are the cut line and subtree root position determined at each recursion step?",
+            "zh": "在均值与中位数法（MMM）中，每一步递归如何确定切分线和子树根节点位置？"
+          },
+          "options": {
+            "en": [
+              "Cut at the arithmetic mean; place root at the median rank",
+              "Cut at the median rank; place root at the arithmetic mean (center of mass)",
+              "Always cut horizontally at y = H/2",
+              "Place root at the furthest outlier sink"
+            ],
+            "zh": [
+              "在算术平均值处切分；将根节点放在中位数处",
+              "在中位数秩处切分；将根节点放在坐标算术平均值（质心）处",
+              "始终沿 y = H/2 水平切分",
+              "将根节点放在最远的接收端处"
+            ]
+          },
+          "answerIndex": 1,
+          "explanation": {
+            "en": "Median partitioning balances subset sizes (tree depth), while placing the root at the mean (center of mass) minimizes wirelength.",
+            "zh": "中位数切分保证左右子集规模相等（控制树深度），而将根节点放在质心（平均值）处可最小化总线长。"
+          }
+        }
+      ]
+    },
+    "lesson-6": {
+      "title": {
+        "en": "Lesson 6 Quiz · Zero-Skew Pairwise Merge",
+        "zh": "第 6 课测验 · 零偏斜成对合并"
+      },
+      "questions": [
+        {
+          "id": "l6-q1",
+          "prompt": {
+            "en": "Two subtrees have internal delays d_A = 4 and d_B = 0, separated by Manhattan wirelength L = 8. What distance s from A achieves zero skew?",
+            "zh": "两棵子树的内部延迟分别为 d_A = 4 和 d_B = 0，曼哈顿距离 L = 8。距离 A 多远（s）可实现精确零偏斜？"
+          },
+          "options": {
+            "en": [
+              "s = 2.0",
+              "s = 4.0",
+              "s = 6.0",
+              "s = 8.0"
+            ],
+            "zh": [
+              "s = 2.0",
+              "s = 4.0",
+              "s = 6.0",
+              "s = 8.0"
+            ]
+          },
+          "answerIndex": 0,
+          "explanation": {
+            "en": "s = (L + d_B − d_A) / 2 = (8 + 0 − 4) / 2 = 2.0. Path A = 2 + 4 = 6.0; Path B = 6 + 0 = 6.0.",
+            "zh": "s = (L + d_B − d_A) / 2 = (8 + 0 − 4) / 2 = 2.0。A 路径 = 2 + 4 = 6.0，B 路径 = 6 + 0 = 6.0。"
+          }
+        }
+      ]
+    },
+    "lesson-7": {
+      "title": {
+        "en": "Lesson 7 Quiz · Branch-Point Extraction",
+        "zh": "第 7 课测验 · 分支点提取"
+      },
+      "questions": [
+        {
+          "id": "l7-q1",
+          "prompt": {
+            "en": "In an undirected clock tree graph G = (V, E), which vertex degree criterion identifies a true internal branch point?",
+            "zh": "在无向时钟树图 G = (V, E) 中，哪个顶点度数条件标识真正的内部分支点？"
+          },
+          "options": {
+            "en": [
+              "deg(v) = 1",
+              "deg(v) = 2",
+              "deg(v) ≥ 3",
+              "deg(v) = 0"
+            ],
+            "zh": [
+              "deg(v) = 1",
+              "deg(v) = 2",
+              "deg(v) ≥ 3",
+              "deg(v) = 0"
+            ]
+          },
+          "answerIndex": 2,
+          "explanation": {
+            "en": "deg = 1 are leaf pins/root, deg = 2 are corner bends, and deg ≥ 3 are true Steiner/T-junction clock splits.",
+            "zh": "deg = 1 为叶节点或时钟根，deg = 2 为导线拐角，deg ≥ 3 才是真正的时钟分叉点。"
+          }
+        }
+      ]
+    }
+  }
+}
